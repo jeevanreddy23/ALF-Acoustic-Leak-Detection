@@ -1,0 +1,8 @@
+# Task: Find water leak or industrial acoustic datasets on Hugging Face
+
+## Checklist
+- [ ] Open Hugging Face Datasets
+- [ ] Search for "leak"
+- [ ] Search for "acoustic pipe"
+- [ ] Identify relevant datasets
+- [ ] Return name and URL

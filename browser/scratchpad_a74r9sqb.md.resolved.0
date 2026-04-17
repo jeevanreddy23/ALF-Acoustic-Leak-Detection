@@ -1,0 +1,8 @@
+# Task: Create GitHub Repository
+
+## Plan
+- [ ] Open https://github.com/new
+- [ ] Fill repository name: `Acoustic-Leak-Fingerprinting`
+- [ ] Fill description: `Industrial NDT Pipeline for NSW Water Infrastructure`
+- [ ] Create repository
+- [ ] Extract remote URL

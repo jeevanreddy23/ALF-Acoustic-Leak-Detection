@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALF | Acoustic Leak Fingerprinting</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Outfit:wght@600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <header>
+            <div class="logo">
+                <span class="highlight">ALF</span> | NSW Water Utility NDT
+            </div>
+            <div class="status-badge" id="system-status">System: Ready</div>
+        </header>
+
+        <main>
+            <section class="dashboard">
+                <div class="card confidence-card">
+                    <h3>Total Confidence</h3>
+                    <div class="gauge-container">
+                        <div class="gauge" id="main-gauge">
+                            <span id="confidence-value">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tri-path-status">
+                    <div class="path-card" id="path-card-a">
+                        <h4>Path A: Acoustic</h4>
+                        <div class="indicator" id="indicator-a"></div>
+                        <p class="desc">Spectral Inference</p>
+                    </div>
+                    <div class="path-card" id="path-card-b">
+                        <h4>Path B: Spatial</h4>
+                        <div class="indicator" id="indicator-b"></div>
+                        <p class="desc">GIS Asset Match</p>
+                    </div>
+                    <div class="path-card" id="path-card-c">
+                        <h4>Path C: Telemetric</h4>
+                        <div class="indicator" id="indicator-c"></div>
+                        <p class="desc">Pressure/Flow</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="visualizer-section">
+                <div class="card fft-container">
+                    <h3>Spectral Analysis (MFCC)</h3>
+                    <canvas id="fft-canvas"></canvas>
+                </div>
+            </section>
+
+            <section class="actions">
+                <button id="scan-btn" class="primary-btn">Engage Fingerprint</button>
+                <button id="memo-btn" class="secondary-btn" disabled>Generate Leak Memo</button>
+            </section>
+        </main>
+
+        <div id="memo-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 style="font-family: 'Outfit'; border-bottom: 1px solid var(--primary-glow); padding-bottom: 10px;">Sydney Water | Leak Location Memo</h2>
+                <div id="memo-body"></div>
+                <button id="close-modal" class="primary-btn" style="width: 100%;">Acknowledge & Sync</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
